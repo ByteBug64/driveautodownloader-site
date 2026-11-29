@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Auto Downloader | Automatically download new files from a Google Drive folder</title>
+<meta name="description" content="Drive Auto Downloader is a Chrome extension that watches one Google Drive folder and automatically downloads new files to your computer, keeping the same folder structure.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--line:#e4e4df;--text:#1b1b19;--mut:#5f5f5a;--green:#168a40;--blue:#1b63c4;--btn:#1b1b19;--btntext:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b19;--card:#232321;--line:#2f2f2c;--text:#f1f1ee;--mut:#a3a39e;--green:#3cc468;--blue:#6aaef5;--btn:#f1f1ee;--btntext:#1b1b19}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav{display:flex;gap:18px;font-size:15px}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--text)}
+.hero{padding:56px 0 32px;text-align:center}
+.hero img.promo{width:100%;max-width:440px;height:auto;border-radius:16px;border:1px solid var(--line)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:28px 0 12px;letter-spacing:-.5px}
+.lead{color:var(--mut);font-size:18px;max-width:640px;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--btn);color:var(--btntext)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.note{max-width:640px;margin:22px auto 0;font-size:14px;color:var(--mut)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 16px;letter-spacing:-.2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin:0 0 10px}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0}
+ul.plain{padding-left:20px;margin:0}ul.plain li{margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer p{margin:0 0 8px}
+footer a{color:var(--mut)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.png" alt="" width="32" height="32"><span>Drive Auto Downloader</span></a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#data">Your data</a>
+      <a href="privacy/">Privacy policy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <img class="promo" src="promo.png" alt="Drive Auto Downloader: new Drive files, downloaded automatically" width="440" height="280">
+    <h1>New Google Drive files, downloaded automatically</h1>
+    <p class="lead">Drive Auto Downloader is a free Chrome extension that watches one Google Drive folder you choose and automatically saves any new files to your computer, keeping the same folder structure.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/mpiknakedpppajgcceeibfhpcnpnfoam">Add to Chrome</a>
+      <a class="btn ghost" href="privacy/">Read the privacy policy</a>
+    </div>
+    <p class="note">Drive Auto Downloader is an independent tool. It is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Automatic downloads</h3><p>Pick a folder once and switch the extension on. New files are detected and downloaded within about 20 seconds, with no clicking.</p></div>
+      <div class="card"><h3>Same folder structure</h3><p>Subfolders and file names are mirrored, so everything lands on your computer organized the way it is in Drive.</p></div>
+      <div class="card"><h3>Any file type</h3><p>Photos, videos, PDFs, Word files, ZIPs and more. Google Docs, Sheets and Slides are exported to formats you choose.</p></div>
+      <div class="card"><h3>No duplicates</h3><p>Files you already downloaded are skipped, and changed files are downloaded again as new versions.</p></div>
+      <div class="card"><h3>Clear notifications</h3><p>Get told about failed or skipped downloads. Every notification type can be switched off.</p></div>
+      <div class="card"><h3>Uses your Chrome account</h3><p>It signs in with the Google account already in Chrome. Paste a folder link or type a folder name to choose what to watch.</p></div>
+    </div>
+    <div class="tree" aria-label="Example of the folder structure">Google Drive:  Project / Photos / trip1.jpg<br>Your computer: Downloads / Project / Photos / trip1.jpg</div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Install the extension from the Chrome Web Store.</li>
+      <li>Click the extension icon and press <strong>Connect</strong>. Approve read-only access to your Google Drive.</li>
+      <li>Paste a Drive folder link, or type a folder name and pick it from the list.</li>
+      <li>Switch the toggle <strong>On</strong>. New files in that folder, including subfolders, download automatically to your Downloads folder.</li>
+    </ol>
+    <p>Chrome needs to stay open for the extension to check for new files. Files whose owner has disabled downloading in Drive cannot be downloaded.</p>
+  </section>
+
+  <section id="data">
+    <h2>How the extension uses your Google data</h2>
+    <p>The extension asks for one Google permission: <strong>read-only access to your Google Drive</strong> (<code>drive.readonly</code>). It uses that permission for one purpose only: finding the folder you chose, detecting new or changed files in it, and downloading them to your computer.</p>
+    <ul class="plain">
+      <li>It can <strong>see and download</strong> files. It can never change, move or delete anything in your Drive.</li>
+      <li>It only works with the folder you choose and the files inside it.</li>
+      <li>It has <strong>no servers</strong>. Files go directly from Google Drive to your computer, and your settings stay in Chrome on your device.</li>
+      <li>Your data is not sold, shared, used for advertising, or read by people.</li>
+      <li>You can remove access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    </ul>
+    <p>Drive Auto Downloader’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Read the full <a href="privacy/">privacy policy</a>.</p>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p>Questions or problems? Open an issue on <a href="https://github.com/ByteBug64/drive-auto-downloader/issues">GitHub</a> or email <a href="mailto:zulusulaiman64@gmail.com">zulusulaiman64@gmail.com</a>.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy/">Privacy policy</a>
+      <a href="https://chromewebstore.google.com/detail/mpiknakedpppajgcceeibfhpcnpnfoam">Chrome Web Store</a>
+      <a href="https://github.com/ByteBug64/drive-auto-downloader">GitHub</a>
+    </div>
+    <p>Drive Auto Downloader is an independent tool and is not affiliated with or endorsed by Google. Google Drive and Chrome are trademarks of Google LLC.</p>
+    <p>&copy; 2026 Drive Auto Downloader</p>
+  </div>
+</footer>
+</body>
+</html>
