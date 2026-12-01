@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drive Auto Downloader | Automatically download new files from a Google Drive folder</title>
-<meta name="description" content="Drive Auto Downloader is a Chrome extension that watches one Google Drive folder and automatically downloads new files to your computer, keeping the same folder structure.">
+<meta name="description" content="Drive Auto Downloader is a Chrome extension that watches the Google Drive folders and files you choose and automatically downloads new files to your computer, keeping the same folder structure.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--line:#e4e4df;--text:#1b1b19;--mut:#5f5f5a;--green:#168a40;--blue:#1b63c4;--btn:#1b1b19;--btntext:#fff;color-scheme:light dark}
@@ -62,7 +62,7 @@ footer a{color:var(--mut)}
   <div class="hero">
     <img class="promo" src="promo.png" alt="Drive Auto Downloader: new Drive files, downloaded automatically" width="440" height="280">
     <h1>New Google Drive files, downloaded automatically</h1>
-    <p class="lead">Drive Auto Downloader is a free Chrome extension that watches one Google Drive folder you choose and automatically saves any new files to your computer, keeping the same folder structure.</p>
+    <p class="lead">Drive Auto Downloader is a free Chrome extension that watches the Google Drive folders and files you choose and automatically saves new files to your computer, keeping the same folder structure.</p>
     <div class="btns">
       <a class="btn primary" href="https://chromewebstore.google.com/detail/mpiknakedpppajgcceeibfhpcnpnfoam">Add to Chrome</a>
       <a class="btn ghost" href="privacy/">Read the privacy policy</a>
@@ -73,7 +73,9 @@ footer a{color:var(--mut)}
   <section id="features">
     <h2>What it does</h2>
     <div class="grid">
-      <div class="card"><h3>Automatic downloads</h3><p>Pick a folder once and switch the extension on. New files are detected and downloaded within about 20 seconds, with no clicking.</p></div>
+      <div class="card"><h3>Automatic downloads</h3><p>Add one or more folders or files and switch the extension on. New files are detected and downloaded automatically. You choose how often it checks, from every second to once a day or longer.</p></div>
+      <div class="card"><h3>You decide what downloads</h3><p>Before anything is downloaded, you are asked whether to download everything in a folder. Say no, and you can tick exactly the files you want.</p></div>
+      <div class="card"><h3>Many folders and files</h3><p>Watch as many folders and individual files as you like, all at once.</p></div>
       <div class="card"><h3>Same folder structure</h3><p>Subfolders and file names are mirrored, so everything lands on your computer organized the way it is in Drive.</p></div>
       <div class="card"><h3>Any file type</h3><p>Photos, videos, PDFs, Word files, ZIPs and more. Google Docs, Sheets and Slides are exported to formats you choose.</p></div>
       <div class="card"><h3>No duplicates</h3><p>Files you already downloaded are skipped, and changed files are downloaded again as new versions.</p></div>
@@ -88,8 +90,9 @@ footer a{color:var(--mut)}
     <ol class="steps">
       <li>Install the extension from the Chrome Web Store.</li>
       <li>Click the extension icon and press <strong>Connect</strong>. Approve read-only access to your Google Drive.</li>
-      <li>Paste a Drive folder link, or type a folder name and pick it from the list.</li>
-      <li>Switch the toggle <strong>On</strong>. New files in that folder, including subfolders, download automatically to your Downloads folder.</li>
+      <li>Paste a Drive folder or file link, or type a name and pick it from the list. Repeat to watch more than one.</li>
+      <li>The extension asks whether to download everything in a new folder. Choose <strong>Yes</strong>, or choose <strong>No</strong> and tick only the files you want.</li>
+      <li>Switch the toggle <strong>On</strong>. New files in your folders, including subfolders, download automatically to your Downloads folder.</li>
     </ol>
     <p>Chrome needs to stay open for the extension to check for new files. Files whose owner has disabled downloading in Drive cannot be downloaded.</p>
   </section>
@@ -99,7 +102,7 @@ footer a{color:var(--mut)}
     <p>The extension asks for one Google permission: <strong>read-only access to your Google Drive</strong> (<code>drive.readonly</code>). It uses that permission for one purpose only: finding the folder you chose, detecting new or changed files in it, and downloading them to your computer.</p>
     <ul class="plain">
       <li>It can <strong>see and download</strong> files. It can never change, move or delete anything in your Drive.</li>
-      <li>It only works with the folder you choose and the files inside it.</li>
+      <li>It only works with the folders and files you choose, and the files inside those folders.</li>
       <li>It has <strong>no servers</strong>. Files go directly from Google Drive to your computer, and your settings stay in Chrome on your device.</li>
       <li>Your data is not sold, shared, used for advertising, or read by people.</li>
       <li>You can remove access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>

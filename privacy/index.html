@@ -41,9 +41,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;colo
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: November 29, 2026</p>
+<p class="date">Last updated: November 30, 2026</p>
 
-<p>Drive Auto Downloader (“the extension”) is a Chrome extension that watches one Google Drive folder chosen by the user and automatically downloads new files from it to the user’s computer. This policy explains what information the extension accesses, how it is used, and the choices you have.</p>
+<p>Drive Auto Downloader (“the extension”) is a Chrome extension that watches the Google Drive folders and files chosen by the user and automatically downloads new files from them to the user’s computer. This policy explains what information the extension accesses, how it is used, and the choices you have.</p>
 
 <h2>The short version</h2>
 <div class="tldr">
@@ -61,8 +61,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;colo
 <tr><th>Information</th><th>Why it is needed</th></tr>
 <tr><td><strong>Google account name and email address</strong></td><td>Shown in the extension’s popup so you can see which account is connected.</td></tr>
 <tr><td><strong>Google sign-in (authentication) token</strong></td><td>Issued and managed by Chrome. Used to call the Google Drive API on your behalf. It is never sent anywhere except to Google.</td></tr>
-<tr><td><strong>Google Drive folder and file information</strong> (names, folder structure, file types, modification times, checksums)</td><td>Used to find your chosen folder, detect new or changed files, and save them with the same folder structure and file names.</td></tr>
-<tr><td><strong>File content</strong></td><td>Downloaded from Google Drive straight to your computer’s Downloads folder, only for files inside the folder you chose. The extension does not open, read or analyze what is inside your files.</td></tr>
+<tr><td><strong>Google Drive folder and file information</strong> (names, folder structure, file types, modification times, checksums)</td><td>Used to find your chosen folders and files, detect new or changed files, and save them with the same folder structure and file names.</td></tr>
+<tr><td><strong>File content</strong></td><td>Downloaded from Google Drive straight to your computer’s Downloads folder, only for the files and folders you chose, and only for files you did not leave unticked when asked. The extension does not open, read or analyze what is inside your files.</td></tr>
 </table>
 </div>
 <p>The extension requests only one Google permission: <code>https://www.googleapis.com/auth/drive.readonly</code> (see and download your Google Drive files). It uses this solely to provide the folder-watching and downloading feature.</p>
@@ -70,15 +70,15 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;colo
 <h2>Information stored on your device</h2>
 <p>The following is stored locally in Chrome’s extension storage on your own device and is never uploaded:</p>
 <ul>
-  <li>The Drive folder you chose (its name and ID)</li>
+  <li>The Drive folders and files you chose (their names and IDs), and the files you chose not to download</li>
   <li>Your connected account’s name and email</li>
-  <li>Your settings (export formats and notification preferences)</li>
+  <li>Your settings (how often to check, export formats and notification preferences)</li>
   <li>A record of files already handled (file ID, name, path, checksum, status, and time), so that nothing is downloaded twice</li>
   <li>Technical state, such as the position of the last Drive check</li>
 </ul>
 
 <h2>How we use information</h2>
-<p>We use this information only to provide the extension’s single purpose: automatically downloading new files from the Drive folder you chose, keeping the same folder structure. We do not use it for any other purpose.</p>
+<p>We use this information only to provide the extension’s single purpose: automatically downloading new files from the Drive folders and files you chose, keeping the same folder structure. We do not use it for any other purpose.</p>
 
 <h2>Sharing and sale of data</h2>
 <p>We do not sell your data. We do not transfer your data to third parties. The extension communicates only with Google’s servers (the Google Drive API and Google sign-in) to do its job. We do not use your data for advertising, to determine creditworthiness or for lending purposes, and humans never read your data.</p>
@@ -91,11 +91,11 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;colo
 <table>
 <tr><th>Chrome permission</th><th>Purpose</th></tr>
 <tr><td>identity</td><td>Sign in with the Google account already signed in to Chrome.</td></tr>
-<tr><td>downloads</td><td>Save files from your chosen Drive folder into your Downloads folder.</td></tr>
+<tr><td>downloads</td><td>Save files from your chosen Drive folders and files into your Downloads folder.</td></tr>
 <tr><td>storage</td><td>Keep your settings and the list of downloaded files on your device.</td></tr>
 <tr><td>notifications</td><td>Tell you when a download fails or a file is skipped. Optional and can be turned off.</td></tr>
 <tr><td>alarms</td><td>Restart the background check if Chrome stops it.</td></tr>
-<tr><td>offscreen</td><td>Run a hidden 20-second timer for checking Drive.</td></tr>
+<tr><td>offscreen</td><td>Run a hidden timer, set by you, for checking Drive for new files.</td></tr>
 <tr><td>Access to googleapis.com</td><td>Call the Google Drive API to list, detect and download files.</td></tr>
 <tr><td>Access to oauth2.googleapis.com</td><td>Revoke access when you switch accounts.</td></tr>
 </table>
